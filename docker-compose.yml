@@ -1,0 +1,21 @@
+services:
+  app:
+    image: php:8.3-apache
+    container_name: app-php
+    ports:
+      - "8787:80"
+    volumes:
+      - ./src:/var/www/html
+    depends_on:
+      - db
+    command: >
+      bash -c "docker-php-ext-install pdo pdo_mysql && apache2-foreground"
+  
+  db:
+    image: mysql:8.0
+    container_name: mysql_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: login
+    ports:
+      - "3307:3306"
